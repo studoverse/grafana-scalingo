@@ -5,12 +5,6 @@ set -euo pipefail
 
 : "${TUNNEL_TOKEN:?TUNNEL_TOKEN must be set to the Cloudflare Tunnel token}"
 
-# Set here instead of as app env vars, so switching back to the web process needs no env changes.
-export GF_SERVER_HTTP_ADDR=127.0.0.1
-export GF_SERVER_HTTP_PORT=3000
-export GF_SERVER_DOMAIN=stats.studo.com
-export GF_SERVER_ROOT_URL=https://stats.studo.com
-
 cloudflared tunnel --no-autoupdate run &
 cloudflared_pid=$!
 grafana server &
