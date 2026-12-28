@@ -1,1 +1,1 @@
-web: grafana server
+grafana: ./start-with-cloudflared.sh
